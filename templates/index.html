@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DScreenshot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">DScreenshot</span>
+      <div class="status-pill">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Loading…</span>
+      </div>
+      <span class="game-badge" id="game-badge"></span>
+    </div>
+    <div class="header-right">
+      <div class="controls">
+        <label class="ctrl-label">
+          Sensitivity
+          <input type="range" id="sensitivity" min="5" max="100" value="30" step="1"
+                 title="Low = capture subtle changes · High = capture only large scene shifts">
+          <output id="sens-val">30</output>
+        </label>
+        <label class="ctrl-label">
+          Cooldown&nbsp;(s)
+          <input type="number" id="cooldown" min="1" max="120" value="5" step="1">
+        </label>
+      </div>
+      <div class="header-btns">
+        <button id="capture-btn" class="btn btn-secondary" title="Force-save the current screen now">Capture now</button>
+        <button id="toggle-btn" class="btn btn-primary">&#9654; Start</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters">
+      <div class="select-wrap">
+        <select id="filter-game" class="select">
+          <option value="">All Games</option>
+        </select>
+      </div>
+      <div class="select-wrap">
+        <select id="filter-date" class="select" disabled>
+          <option value="">All Dates</option>
+        </select>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <span class="stats" id="stats"></span>
+      <button id="refresh-btn" class="btn btn-ghost" title="Refresh gallery">&#8635;</button>
+    </div>
+  </div>
+
+  <main class="main">
+    <div id="gallery" class="gallery"></div>
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">&#128247;</div>
+      <p>No screenshots yet.</p>
+      <p class="empty-sub">Press <strong>Start</strong> to begin capturing, or <strong>Capture now</strong> to grab one manually.</p>
+    </div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lb-overlay" id="lb-overlay"></div>
+    <div class="lb-frame">
+      <button class="lb-close" id="lb-close" aria-label="Close">&times;</button>
+      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&#8249;</button>
+      <button class="lb-nav lb-next" id="lb-next" aria-label="Next">&#8250;</button>
+      <img id="lb-img" src="" alt="">
+      <div class="lb-meta">
+        <span id="lb-game"></span>
+        <span id="lb-date"></span>
+        <span id="lb-time"></span>
+        <a id="lb-dl" href="" download class="lb-dl-btn">&#8595; Download</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Last-capture widget -->
+  <div id="last-widget" class="last-widget hidden">
+    <div class="lw-label">Last capture</div>
+    <img id="lw-img" src="" alt="Last capture" loading="lazy">
+  </div>
+
+  <!-- Toast container -->
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/static/gallery.js"></script>
+</body>
+</html>
